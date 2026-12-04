@@ -219,49 +219,50 @@
         if (pts.length > 1) map.fitBounds(pts, {padding: [25, 25], maxZoom: 16})
 
 
-        // // GeoJSON-Strecke laden
-        // fetch('./Untitled.json')
-        //     .then(response => {
-        //         if (!response.ok) {
-        //             throw new Error('GeoJSON konnte nicht geladen werden.');
-        //         }
-        //         return response.json();
-        //     })
-        //     .then(data => {
+        // Load GeoJSON.
+        fetch('./assets/route_siedlung.geojson')
+            .then(response => {
+                if (!response.ok) {
+                    throw new Error('GeoJSON could not be loaded.');
+                }
+                return response.json();
+            })
+            .then(data => {
 
-        // // GeoJSON als Layer hinzufügen
-        // const routeLayer = L.geoJSON(data, {
-        //     style: function (feature) {
-        //         return {
-        //             color: '#e65343',
-        //             weight: 5,
-        //             opacity: 0.9,
-        //             lineCap: 'round',
-        //             lineJoin: 'round'
-        //         };
-        //     }
-        // }).addTo(map);
+        // Add GeoJSON as layer.
+        const routeLayer = L.geoJSON(data, {
+            style: function (feature) {
+                return {
+                    color: '#e65343',
+                    weight: 5,
+                    opacity: 0.9,
+                    lineCap: 'round',
+                    lineJoin: 'round',
+                    dashArray: '10, 10'
+                };
+            }
+        }).addTo(map);
 
-        //     // Gesamte Strecke und alle Stationen anzeigen
-        //     const bounds = L.latLngBounds(pts);
-        //
-        //     if (routeLayer.getBounds().isValid()) {
-        //         bounds.extend(routeLayer.getBounds());
-        //     }
-        //
-        //     map.fitBounds(bounds, {
-        //         padding: [30, 30],
-        //         maxZoom: 16
-        //     });
-        //
-        // })
-        // .catch(error => {
-        //     console.error('Fehler beim Laden der GeoJSON-Datei:', error);
-        // });
+            // Show walk and stations
+            const bounds = L.latLngBounds(pts);
+
+            if (routeLayer.getBounds().isValid()) {
+                bounds.extend(routeLayer.getBounds());
+            }
+
+            map.fitBounds(bounds, {
+                padding: [30, 30],
+                maxZoom: 16
+            });
+
+        })
+        .catch(error => {
+            console.error('Error loading GeoJSON.', error);
+        });
 
 
     } else {
-        document.getElementById('map').textContent = 'Karte nicht verfügbar.'
+        document.getElementById('map').textContent = 'Map not available.'
     }
 </script>
 </body>
