@@ -325,9 +325,11 @@
             }
         }
 
-        })
-        .catch(error => {
-            console.error('Error loading GeoJSON.', error);
+        loadRoutes();
+
+        // Resize map.
+        window.addEventListener('resize', () => {
+            map.invalidateSize();
         });
 
     } else {
