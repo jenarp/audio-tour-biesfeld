@@ -386,42 +386,108 @@ h1 span {
 }
 
 .map-section {
-    background: #242520;
-    padding: 100px 7vw
+    padding: 110px 6vw;
+    background: var(--ink);
 }
 
 .map-grid {
+    max-width: 1600px;
+    margin: auto;
     display: grid;
-    grid-template-columns:.75fr 1.25fr;
-    gap: 6vw;
-    align-items: center
-}
-
-.map-grid h2 {
-    font: 600 clamp(42px, 6vw, 75px)/.9 var(--display);
-    letter-spacing: -.07em
-}
-
-.map-grid p {
-    color: var(--muted);
-    max-width: 400px
+    grid-template-columns: .65fr 1.7fr;
+    align-items: center;
+    gap: 4vw;
 }
 
 .map-frame {
+    width: 100%;
+    min-width: 0;
     padding: 8px;
-    background: var(--paper)
+    background: var(--paper);
 }
 
 #map {
-    height: 430px;
-    background: #d8d4c9
+    width: 100%;
+    height: 620px;
+    background: #d8d4c9;
 }
 
-.map-note {
-    font: 10px var(--mono);
-    color: var(--muted);
-    margin-top: 12px
+.map-footer {
+    display: flex;
+    justify-content: space-between;
+    padding: 12px 8px 4px;
+    color: var(--ink);
+    font: 9px var(--mono);
+    letter-spacing: .1em;
 }
+
+
+/* ========================================
+   11. Map markers and popups
+======================================== */
+
+.marker {
+    width: 42px;
+    height: 42px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 3px solid var(--paper);
+    border-radius: 50%;
+    background: var(--red);
+    box-shadow: 0 3px 12px rgba(0, 0, 0, .3);
+    color: white;
+    font: 500 12px var(--mono);
+    transition: transform .2s ease;
+}
+
+.marker:hover {
+    transform: scale(1.15);
+}
+
+.leaflet-popup-content-wrapper,
+.leaflet-popup-tip {
+    background: #22231f;
+    color: #eee9de;
+}
+
+.leaflet-popup-content a {
+    color: var(--red);
+}
+
+.map-popup {
+    min-width: 180px;
+    padding: 5px;
+}
+
+.map-popup span {
+    color: var(--red);
+    font: 9px var(--mono);
+    letter-spacing: .1em;
+}
+
+.map-popup h3 {
+    margin: 8px 0;
+    font: 600 18px var(--display);
+}
+
+.map-popup p {
+    color: #777;
+    font-size: 12px;
+}
+
+.map-popup a {
+    display: inline-block;
+    padding: 8px 0;
+    color: var(--red);
+    font-weight: 600;
+    text-decoration: none;
+}
+
+
+/* ========================================
+   12. Timeline
+======================================== */
 
 .timeline {
     padding: 100px 7vw

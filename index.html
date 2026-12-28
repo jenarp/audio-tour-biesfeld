@@ -206,63 +206,133 @@
     });
 
     if (window.L) {
-        const map = L.map('map', {scrollWheelZoom: false}).setView([51.0199, 7.244], 15);
-        L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'}).addTo(map);
-        let pts = [];
-        stations.forEach(s => {
-            if (s.lat !== null) {
-                const icon = L.divIcon({className: '', html: `<div class="marker">${s.no}</div>`, iconSize: [30, 30], iconAnchor: [15, 15]});
-                L.marker([s.lat, s.lng], {icon}).addTo(map).bindPopup(`<b>${s.no} · ${s.title}</b><br><a href="#orte">Stationen ansehen</a>`);
-                pts.push([s.lat, s.lng])
-            }
+
+        const map = L.map('map', {
+            scrollWheelZoom: false,
+            touchZoom: true,
+            dragging: true,
+            doubleClickZoom: true,
+            zoomControl: false
         });
-        if (pts.length > 1) map.fitBounds(pts, {padding: [25, 25], maxZoom: 16})
 
+        window.stationMap = map;
 
-        // Load GeoJSON.
-        fetch('./assets/route_siedlung.geojson')
-            .then(response => {
-                if (!response.ok) {
-                    throw new Error('GeoJSON could not be loaded.');
-                }
-                return response.json();
-            })
-            .then(data => {
-
-        // Add GeoJSON as layer.
-        const routeLayer = L.geoJSON(data, {
-            style: function (feature) {
-                return {
-                    color: '#e65343',
-                    weight: 5,
-                    opacity: 0.9,
-                    lineCap: 'round',
-                    lineJoin: 'round',
-                    dashArray: '10, 10'
-                };
-            }
+        L.control.zoom({
+            position: 'topright'
         }).addTo(map);
 
-            // Show walk and stations
-            const bounds = L.latLngBounds(pts);
+        L.tileLayer(
+            'https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',
+            {
+                attribution:
+                    '&copy; <a href="https://openstreetmap.org">OpenStreetMap</a>',
+                maxZoom: 19
+            }
+        ).addTo(map);
 
-            if (routeLayer.getBounds().isValid()) {
-                bounds.extend(routeLayer.getBounds());
+        const stationMarkers = L.featureGroup().addTo(map);
+        const routeLayers = {};
+
+        // Stations on map.
+        stations.forEach(s => {
+
+            const icon = L.divIcon({
+                className: 'station-marker-wrapper',
+                html: `<div class="marker">${s.no}</div>`,
+                iconSize: [42, 42],
+                iconAnchor: [21, 21]
+            });
+
+            const marker = L.marker(
+                [s.lat, s.lng],
+                {icon}
+            );
+
+            marker.bindPopup(`
+            <div class="map-popup">
+                <span>STATION ${s.no} / 06</span>
+                <h3>${s.title}</h3>
+                <p>${s.theme}</p>
+                <a href="#station-${s.slug}">
+                    Station entdecken →
+                </a>
+            </div>
+        `);
+
+            marker.addTo(stationMarkers);
+        });
+
+        // Routes
+        const allRoutes = [
+            {
+                url: './assets/route_siedlung.geojson',
+                color: '#D95B49',
+                name: 'Route durch Biesfeld'
+            },
+            {
+                url: './assets/route_wald.geojson',
+                color: '#3d4fa1',
+                name: 'Route durch Wald und Wiesen'
+            }
+        ];
+
+        async function loadRoutes() {
+
+            const overlays = {};
+
+            for (const route of allRoutes) {
+
+                try {
+
+                    const response = await fetch(route.url);
+
+                    if (!response.ok) {
+                        throw new Error(route.name);
+                    }
+
+                    const data = await response.json();
+
+                    const layer = L.geoJSON(data, {
+                        style: {
+                            color: route.color,
+                            weight: 5,
+                            opacity: 0.9,
+                            lineCap: 'round',
+                            lineJoin: 'round'
+                        }
+                    });
+
+                    layer.addTo(map);
+
+                } catch (error) {
+                    console.error('Route konnte nicht geladen werden:', error);
+                }
             }
 
-            map.fitBounds(bounds, {
-                padding: [30, 30],
-                maxZoom: 16
-            });
+            // Display all routes.
+            const bounds = L.featureGroup([
+                stationMarkers,
+                ...Object.values(routeLayers)
+            ]);
+
+            if (bounds.getLayers().length) {
+                map.fitBounds(bounds.getBounds(), {
+                    padding: window.innerWidth < 760
+                        ? [25, 25]
+                        : [55, 55],
+                    maxZoom: 16
+                });
+            }
+        }
 
         })
         .catch(error => {
             console.error('Error loading GeoJSON.', error);
         });
 
-
     } else {
-        document.getElementById('map').textContent = 'Map not available.'
+        document.getElementById('map').textContent =
+            'Karte konnte nicht geladen werden.';
     }
 </script>
 </body>
