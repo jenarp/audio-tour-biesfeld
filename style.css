@@ -1,20 +1,26 @@
+/* ========================================
+   1. Variables and global styles
+======================================== */
+
 :root {
     --ink: #171815;
     --paper: #e9e5d9;
     --muted: #aaa99f;
     --red: #e65343;
     --line: rgba(233, 229, 217, .2);
+    --forest: #30332b;
+
     --mono: 'DM Mono', monospace;
     --sans: 'DM Sans', sans-serif;
-    --display: 'Space Grotesk', sans-serif
+    --display: 'Space Grotesk', sans-serif;
 }
 
 * {
-    box-sizing: border-box
+    box-sizing: border-box;
 }
 
 html {
-    scroll-behavior: smooth
+    scroll-behavior: smooth;
 }
 
 body {
@@ -22,12 +28,24 @@ body {
     background: var(--ink);
     color: var(--paper);
     font-family: var(--sans);
-    line-height: 1.6
+    line-height: 1.6;
 }
 
 a {
-    color: inherit
+    color: inherit;
 }
+
+h1,
+h2,
+h3,
+p {
+    margin-top: 0;
+}
+
+
+/* ========================================
+   2. Header and navigation
+======================================== */
 
 .top {
     height: 68px;
@@ -38,27 +56,32 @@ a {
     border-bottom: 1px solid var(--line);
     font: 11px var(--mono);
     letter-spacing: .12em;
-    text-transform: uppercase
+    text-transform: uppercase;
 }
 
 .brand {
     font-weight: 500;
-    text-decoration: none
+    text-decoration: none;
 }
 
 .top nav {
     display: flex;
-    gap: 25px
+    gap: 25px;
 }
 
 .top nav a {
+    color: var(--muted);
     text-decoration: none;
-    color: var(--muted)
 }
 
 .top nav a:hover {
-    color: var(--red)
+    color: var(--red);
 }
+
+
+/* ========================================
+   3. Hero section
+======================================== */
 
 .hero {
     min-height: calc(100vh - 68px);
@@ -77,83 +100,84 @@ a {
     url("./assets/biesfeld.webp") center center / cover no-repeat;
 }
 
-.hero:after {
+.hero::after {
     content: '51°01′ N / 7°14′ E';
     position: absolute;
     right: 5vw;
     top: 9vh;
-    font: 10px var(--mono);
     color: #ddd5c4;
+    font: 10px var(--mono);
     writing-mode: vertical-rl;
-    letter-spacing: .16em
+    letter-spacing: .16em;
 }
 
 .eyebrow {
+    color: var(--red);
     font: 10px var(--mono);
     letter-spacing: .2em;
     text-transform: uppercase;
-    color: var(--red)
-}
-
-h1, h2, h3, p {
-    margin-top: 0
 }
 
 h1 {
+    margin: 8vh 0 35px;
     font: 700 clamp(76px, 15vw, 210px)/.78 var(--display);
     letter-spacing: -.105em;
-    margin: 8vh 0 35px;
-    text-transform: uppercase
+    text-transform: uppercase;
 }
 
 h1 span {
     display: block;
+    padding-left: 12vw;
     color: var(--red);
-    padding-left: 12vw
 }
 
 .hero-bottom {
     display: flex;
     align-items: end;
     justify-content: space-between;
-    gap: 30px
+    gap: 30px;
 }
 
 .hero-bottom p {
     max-width: 390px;
+    margin: 0;
     font-size: clamp(17px, 2vw, 23px);
     line-height: 1.35;
-    margin: 0
 }
 
 .hero-index {
+    color: var(--muted);
     font: 11px var(--mono);
     letter-spacing: .12em;
-    color: var(--muted)
 }
 
 .scroll {
     display: inline-flex;
     align-items: center;
     gap: 12px;
-    text-decoration: none;
+    margin-top: 34px;
+    color: var(--paper);
     font: 10px var(--mono);
     letter-spacing: .14em;
+    text-decoration: none;
     text-transform: uppercase;
-    color: var(--paper);
-    margin-top: 34px
 }
 
 .scroll b {
-    display: inline-grid;
-    place-items: center;
     width: 34px;
     height: 34px;
+    display: inline-grid;
+    place-items: center;
     border: 1px solid var(--red);
     border-radius: 50%;
+    color: var(--red);
     font-size: 16px;
-    color: var(--red)
 }
+
+
+/* ========================================
+   4. Introduction
+======================================== */
 
 .intro {
     padding: 130px 8vw 120px;
@@ -163,65 +187,68 @@ h1 span {
 }
 
 .intro h2 {
+    max-width: 520px;
     font: 600 clamp(40px, 6vw, 82px)/.95 var(--display);
     letter-spacing: -.07em;
-    max-width: 520px
 }
 
 .intro h2 em {
     color: var(--red);
-    font-style: normal
+    font-style: normal;
 }
 
 .intro-copy {
     max-width: 560px;
-    color: #55564e;
-    font-size: 17px
+    color: var(--muted);
+    font-size: 17px;
 }
 
 .intro-copy .big {
+    color: var(--paper);
     font: 500 25px/1.3 var(--display);
-    color: var(--ink)
-}
-
-.manifesto {
-    padding: 75px 8vw;
-    background: var(--red);
-    color: var(--ink);
-    display: flex;
-    justify-content: space-between;
-    align-items: end;
-    gap: 30px
 }
 
 .intro .scroll {
-    color: var(--ink)
+    color: var(--paper);
+}
+
+
+/* ========================================
+   5. Manifesto
+======================================== */
+
+.manifesto {
+    padding: 75px 8vw;
+    display: flex;
+    justify-content: space-between;
+    align-items: end;
+    gap: 30px;
+    background: var(--red);
+    color: var(--ink);
 }
 
 .manifesto strong {
+    max-width: 800px;
     font: 700 clamp(38px, 7vw, 94px)/.88 var(--display);
     letter-spacing: -.08em;
-    max-width: 800px
 }
 
 .manifesto span {
+    max-width: 150px;
     font: 10px var(--mono);
     letter-spacing: .13em;
     text-transform: uppercase;
-    max-width: 150px
 }
+
+
+/* ========================================
+   6. General content sections
+======================================== */
 
 .section {
-    padding: 105px 7vw
-}
-
-#orte {
+    padding: 105px 7vw;
     background: var(--paper);
-    color: var(--ink)
-}
-
-#orte .section-head p {
-    color: #55564e
+    color: var(--ink);
 }
 
 .section-head {
@@ -229,98 +256,108 @@ h1 span {
     justify-content: space-between;
     align-items: end;
     gap: 25px;
-    margin-bottom: 48px
+    margin-bottom: 48px;
 }
 
 .section-head h2 {
+    margin: 12px 0 0;
     font: 600 clamp(42px, 6vw, 76px)/.9 var(--display);
     letter-spacing: -.07em;
-    margin: 12px 0 0
 }
 
 .section-head p {
     max-width: 320px;
-    color: var(--muted);
+    margin: 0;
+    color: #55564e;
     font-size: 14px;
-    margin: 0
 }
+
+
+/* ========================================
+   7. Station list
+======================================== */
 
 .stations {
     max-width: 900px;
     margin: 0 auto;
     display: block;
+    border: 0;
     background: transparent;
-    border: 0
 }
 
 .station {
+    min-height: 0;
     padding: 68px 0 76px;
+    position: relative;
+    display: block;
     border-top: 1px solid rgba(23, 24, 21, .22);
     background: transparent;
     color: var(--ink);
-    min-height: 0;
-    display: block;
-    position: relative;
-    transition: none
+    transition: none;
 }
 
 .station:hover {
-    background: transparent
+    background: transparent;
 }
 
 .station-head {
+    margin-bottom: 30px;
     text-align: center;
-    margin-bottom: 30px
 }
 
 .station-number {
-    font: 500 15px var(--mono);
+    margin-bottom: 8px;
     color: var(--red);
-    margin-bottom: 8px
+    font: 500 15px var(--mono);
 }
 
 .station h3 {
+    margin: 0 0 12px;
     font: 700 clamp(32px, 4.5vw, 54px)/1.07 var(--display);
     letter-spacing: -.055em;
-    margin: 0 0 12px
 }
 
 .station-address {
+    color: #66665f;
     font: 10px var(--mono);
     letter-spacing: .08em;
-    color: #66665f;
-    text-transform: uppercase
+    text-transform: uppercase;
 }
 
 .station-copy {
     max-width: 680px;
-    margin: 0 auto
+    margin: 0 auto;
 }
 
 .station-copy p {
     margin: 0 0 18px;
     color: #45463f;
     font-size: 15px;
-    line-height: 1.8
+    line-height: 1.8;
 }
 
 .station-copy .direction {
-    font-size: 17px;
     color: var(--ink);
-    line-height: 1.8
+    font-size: 17px;
+    line-height: 1.8;
 }
+
+
+/* ========================================
+   8. Audio and object links
+======================================== */
 
 .audio-wrap {
     margin: 32px auto 34px;
-    text-align: center
+    text-align: center;
 }
 
 .audio-caption {
+    margin-bottom: 12px;
+    color: #8e4038;
     font: 10px var(--mono);
     letter-spacing: .18em;
     text-transform: uppercase;
-    color: #8e4038;
-    margin-bottom: 12px
 }
 
 .object-link {
@@ -330,60 +367,123 @@ h1 span {
     padding: 15px 21px;
     background: var(--red);
     color: #fff;
-    text-decoration: none;
     font: 500 11px var(--mono);
     letter-spacing: .025em;
-    transition: background .2s
+    text-decoration: none;
+    transition: background .2s;
 }
 
 .object-link:hover {
-    background: #c43e32
+    background: #c43e32;
 }
 
 .object-link.is-placeholder {
-    background: transparent;
     border: 1px dashed #a68179;
+    background: transparent;
     color: #8e4038;
-    cursor: default
+    cursor: default;
 }
 
 .object-link span {
-    font-size: 17px
+    font-size: 17px;
 }
 
+
+/* ========================================
+   9. Station navigation
+======================================== */
+
 .next {
-    border-top: 1px solid rgba(23, 24, 21, .2);
     margin-top: 38px;
-    padding-top: 25px
+    padding-top: 25px;
+    border-top: 1px solid rgba(23, 24, 21, .2);
 }
 
 .next-label {
-    font: 10px var(--mono);
     display: block;
-    text-align: center;
-    letter-spacing: .2em;
-    text-transform: uppercase;
+    margin-bottom: 12px;
     color: #8e4038;
-    margin-bottom: 12px
+    font: 10px var(--mono);
+    letter-spacing: .2em;
+    text-align: center;
+    text-transform: uppercase;
 }
 
 .next p {
-    font: 500 17px/1.65 var(--sans);
+    margin: 0;
     color: #45463f;
-    margin: 0
+    font: 500 17px/1.65 var(--sans);
+}
+
+.nav-block {
+    margin: 24px 0 20px;
+    padding: 22px 20px 20px;
+    border-left: 2px solid var(--red);
+    background: rgba(233, 229, 217, .055);
+}
+
+.nav-label {
+    margin-bottom: 12px;
+    color: var(--red);
+    font: 10px var(--mono);
+    letter-spacing: .16em;
+    text-transform: uppercase;
+}
+
+.nav-block p {
+    margin: 0 0 12px;
+    color: #e0ddd3;
+    font-size: 15px;
+    line-height: 1.8;
+}
+
+.nav-block p:last-child {
+    margin-bottom: 0;
+}
+
+.nav-block .pause {
+    color: var(--paper);
+    font: 500 19px/1.45 var(--display);
+    letter-spacing: -.02em;
+}
+
+.nav-next {
+    margin-top: 22px;
+    padding-top: 20px;
+    border-top: 1px solid var(--line);
+}
+
+.nav-next p {
+    color: #e0ddd3;
+    font-size: 15px;
+    line-height: 1.8;
+}
+
+.nav-next strong {
+    color: var(--paper);
+    font-weight: 600;
+}
+
+.detail .prompt {
+    margin-top: 24px;
 }
 
 .source-link {
-    font: 10px var(--mono);
     display: block;
-    text-align: center;
     margin-top: 24px;
     color: #77766e;
-    font-size: 10px;
+    font: 10px var(--mono);
     letter-spacing: .1em;
+    text-align: center;
+    text-decoration: underline;
     text-transform: uppercase;
-    text-underline-offset: 4px
+    text-underline-offset: 4px;
 }
+
+
+/* ========================================
+   10. Map section
+======================================== */
 
 .map-section {
     padding: 110px 6vw;
@@ -490,287 +590,200 @@ h1 span {
 ======================================== */
 
 .timeline {
-    padding: 100px 7vw
+    padding: 100px 7vw;
+    background: var(--ink);
+    color: var(--paper);
 }
 
 .timeline-list {
+    margin-top: 45px;
     border-top: 1px solid var(--line);
-    margin-top: 45px
 }
 
 .time-row {
     display: grid;
-    grid-template-columns:130px 1fr 1.2fr;
+    grid-template-columns: 130px 1fr 1.2fr;
+    align-items: baseline;
     gap: 25px;
     padding: 23px 0;
     border-bottom: 1px solid var(--line);
-    align-items: baseline
 }
 
 .time-row b {
+    color: var(--red);
     font: 500 18px var(--mono);
-    color: var(--red)
 }
 
 .time-row strong {
-    font: 600 22px var(--display)
+    font: 600 22px var(--display);
 }
 
 .time-row span {
-    font-size: 13px;
-    color: var(--muted)
-}
-
-.quiz {
-    padding: 100px 7vw
-}
-
-.quizbox {
-    max-width: 800px;
-    border: 1px solid var(--line);
-    padding: 35px
-}
-
-.quizbox h3 {
-    font: 600 34px var(--display);
-    letter-spacing: -.04em
-}
-
-.quizbox label {
-    display: block;
-    padding: 12px 14px;
-    border: 1px solid var(--line);
-    margin: 9px 0;
-    cursor: pointer;
-    font-size: 14px
-}
-
-.quizbox label:hover {
-    border-color: var(--red)
-}
-
-.quizbox input {
-    accent-color: var(--red);
-    margin-right: 10px
-}
-
-.quizbox button {
-    margin-top: 14px;
-    background: var(--red);
-    border: 0;
-    color: white;
-    padding: 13px 18px;
-    font: 10px var(--mono);
-    letter-spacing: .1em;
-    text-transform: uppercase;
-    cursor: pointer
-}
-
-.result {
-    margin-top: 16px;
-    font-size: 14px
-}
-
-.closing {
-    padding: 110px 7vw 80px;
-    text-align: center;
-    background: #242520
-}
-
-.closing h2 {
-    font: 700 clamp(54px, 10vw, 130px)/.83 var(--display);
-    letter-spacing: -.09em;
-    margin: 25px auto;
-    max-width: 1000px
-}
-
-.closing h2 em {
-    color: var(--red);
-    font-style: normal
-}
-
-.closing p {
     color: var(--muted);
-    max-width: 500px;
-    margin: 30px auto
+    font-size: 13px;
 }
 
-.closing .credits {
-    font: 10px var(--mono);
-    letter-spacing: .12em;
-    text-transform: uppercase;
-    color: #77786f;
-    margin-top: 70px
-}
-
-.leaflet-popup-content-wrapper, .leaflet-popup-tip {
-    background: #22231f;
-    color: #eee9de
-}
-
-.leaflet-popup-content a {
-    color: var(--red)
-}
-
-.marker {
-    width: 30px;
-    height: 30px;
-    border-radius: 50%;
-    background: var(--red);
-    border: 2px solid var(--paper);
-    display: grid;
-    place-items: center;
-    color: white;
-    font: 10px var(--mono)
-}
-
-.nav-block {
-    margin: 24px 0 20px;
-    padding: 22px 20px 20px;
-    border-left: 2px solid var(--red);
-    background: rgba(233, 229, 217, .055)
-}
-
-.nav-label {
-    font: 10px var(--mono);
-    letter-spacing: .16em;
-    text-transform: uppercase;
-    color: var(--red);
-    margin-bottom: 12px
-}
-
-.nav-block p {
-    color: #e0ddd3;
-    font-size: 15px;
-    line-height: 1.8;
-    margin: 0 0 12px
-}
-
-.nav-block p:last-child {
-    margin-bottom: 0
-}
-
-.nav-block .pause {
-    font: 500 19px/1.45 var(--display);
-    color: var(--paper);
-    letter-spacing: -.02em
-}
-
-.nav-next {
-    margin-top: 22px;
-    padding-top: 20px;
-    border-top: 1px solid var(--line)
-}
-
-.nav-next p {
-    font-size: 15px;
-    line-height: 1.8;
-    color: #e0ddd3
-}
-
-.nav-next strong {
-    color: var(--paper);
-    font-weight: 600
-}
-
-.detail .prompt {
-    margin-top: 24px
-}
+/* ========================================
+   15. Responsive layout
+======================================== */
 
 @media (max-width: 760px) {
+
+    /* Header */
     .top {
-        padding: 0 20px
+        padding: 0 20px;
     }
 
     .top nav {
-        display: none
+        display: none;
     }
 
+
+    /* Hero */
     .hero {
+        min-height: 690px;
         padding: 8vh 7vw 6vh;
-        min-height: 690px
     }
 
-    .hero:after {
-        display: none
+    .hero::after {
+        display: none;
     }
 
     h1 {
+        margin: 12vh 0 45px;
         font-size: clamp(72px, 18vw, 130px);
-        margin: 12vh 0 45px
     }
 
     .hero-bottom {
-        display: block
+        display: block;
     }
 
     .hero-index {
-        margin-top: 35px
+        margin-top: 35px;
     }
 
-    .intro, .map-grid {
-        grid-template-columns:1fr;
-        gap: 35px
-    }
 
+    /* Introduction */
     .intro {
-        padding: 85px 7vw
+        grid-template-columns: 1fr;
+        gap: 35px;
+        padding: 85px 7vw;
     }
 
+
+    /* Manifesto */
     .manifesto {
         display: block;
-        padding: 55px 7vw
+        padding: 55px 7vw;
     }
 
     .manifesto span {
         display: block;
-        margin-top: 28px
+        margin-top: 28px;
     }
 
-    .section, .timeline, .quiz {
-        padding: 80px 6vw
+
+    /* Content sections */
+    .section,
+    .timeline,
+    .quiz {
+        padding: 80px 6vw;
     }
 
     .section-head {
-        display: block
+        display: block;
     }
 
     .section-head p {
-        margin-top: 20px
-    }
-
-    .stations {
-        grid-template-columns:1fr
+        margin-top: 20px;
     }
 
     .station {
-        min-height: 330px;
-        padding: 25px
+        padding: 45px 0;
     }
 
+
+    /* Map */
     .map-section {
-        padding: 80px 6vw
+        padding: 65px 0 75px;
+    }
+
+    .map-grid {
+        display: flex;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 25px;
+    }
+
+    .map-grid > div:first-child {
+        padding: 0 6vw;
+    }
+
+    .map-frame {
+        padding: 0;
+        background: transparent;
     }
 
     #map {
-        height: 330px
+        width: 100%;
+        height: 68svh;
+        min-height: 480px;
+        max-height: 720px;
     }
 
+    .map-footer {
+        padding: 12px 6vw;
+        color: var(--paper);
+        font-size: 8px;
+    }
+
+    .marker {
+        width: 46px;
+        height: 46px;
+        font-size: 13px;
+    }
+
+    .leaflet-control-zoom a {
+        width: 44px !important;
+        height: 44px !important;
+        font-size: 24px !important;
+        line-height: 44px !important;
+    }
+
+    .leaflet-control-layers {
+        font-size: 13px;
+    }
+
+    .leaflet-control-layers-toggle {
+        width: 44px !important;
+        height: 44px !important;
+    }
+
+    .leaflet-popup-content {
+        font-size: 14px;
+        line-height: 1.6;
+    }
+
+
+    /* Timeline */
     .time-row {
-        grid-template-columns:75px 1fr;
-        gap: 10px
+        grid-template-columns: 75px 1fr;
+        gap: 10px;
     }
 
     .time-row span {
-        grid-column: 2
+        grid-column: 2;
     }
 
 
+    /* Quiz */
     .quizbox {
-        padding: 24px
+        padding: 24px;
     }
 
+
+    /* Closing section */
     .closing {
-        padding: 85px 6vw 55px
+        padding: 85px 6vw 55px;
     }
 }
